@@ -36,7 +36,7 @@ execute:
 
 \vspace{20mm}
 
-**Running title:** mums2
+**Running title:** rchime
 
 \vspace{20mm}
 

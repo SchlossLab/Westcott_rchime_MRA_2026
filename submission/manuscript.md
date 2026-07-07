@@ -14,7 +14,7 @@
 
 # rchime: An R package for detecting chimeras in amplicon sequencing data
 
-**Running title:** mums2
+**Running title:** rchime
 
 Sarah L. Westcott<sup>1</sup>, Patrick D. Schloss<sup>1</sup>
 
