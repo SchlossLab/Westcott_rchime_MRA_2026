@@ -94,6 +94,39 @@
 \makeatother
 
 
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
 
 
 
@@ -217,23 +250,23 @@ chimeras.
 
 A persistent problem in analyzing 16S rRNA gene sequence data and other
 amplicon sequencing data is the detection and removal of sequences from
-PCR products by two or more templates. Over the past 30 years, several
-methods have been developed for detecting these chimeric sequences. The
-most effective approach is the algorithm implemented in UCHIME and
-USEARCH. This approach can be implemented using a reference-based
-approach using an external database of trusted sequences or in a
-\emph{de novo} approach by placing greater trust in more abundant
-non-chimeric sequences in a dataset.
+PCR products by two or more templates (1--4). Over the past 30 years,
+several methods have been developed for detecting these chimeric
+sequences (5--7). The most effective approach is the algorithm
+implemented in UCHIME and USEARCH (7, 8). This approach can be
+implemented using a reference-based approach using an external database
+of trusted sequences or in a \emph{de novo} approach by placing greater
+trust in more abundant non-chimeric sequences in a dataset.
 
 Aside from the original UCHIME and USEARCH tools, a faster version of
 the algorithm has been available for free through the open source
-VSEARCH software package. These tools are accessible through the mothur
-and qiime2 software packages. We created the rchime package to make the
-popular algorithm available within the R programming environment. The
-speed and memory performance of rchime are similar to those of VSEARCH,
-but provides access to the uchime algorithm within R, which increasing
-numbers of researchers are using for their data analysis and
-visualization.
+VSEARCH software package (9). These tools are accessible through the
+mothur and qiime2 software packages (10--12). We created the rchime
+package to make the popular algorithm available within the R programming
+environment. The speed and memory performance of rchime are similar to
+those of VSEARCH, but provides access to the uchime algorithm within R,
+which increasing numbers of researchers are using for their data
+analysis and visualization.
 
 Users can detect chimeras using either the \emph{de novo} or
 reference-based approaches. In either approach, users provide an R data
@@ -242,7 +275,7 @@ frame including DNA sequences and names of the sequences. For the
 in each sample it is found. In the reference-based approach, an
 additional data frame of reference sequences and names are provided. A
 built-in data frame is provided within the package that contains the
-``gold'' database of trusted non-chimeric sequences. Either approach
+``gold'' database of trusted non-chimeric sequences (6). Either approach
 returns a list indicating which sequences are chimeric and diagnostic
 data indicating the nature of the chimeras. To accelerate chimera
 detection the code has been parallelized.
@@ -254,11 +287,11 @@ used to facilitate parallelization of the code. In addition to supplying
 the sequence and abundance data as a data frame, it can also be provided
 as a strollur object created using the strollur package.
 
-By integrating commonly used tools like rchime, clustur, and phylotypr
-into the R programming environment, we hope that researchers will
-experience easier installation, a more gentle learning curve, and better
-integration of tools than they often experience using stand-alone tools
-with a command line interface.
+By integrating commonly used tools like rchime, clustur (13), and
+phylotypr (14) into the R programming environment, we hope that
+researchers will experience easier installation, a more gentle learning
+curve, and better integration of tools than they often experience using
+stand-alone tools with a command line interface.
 
 \textbf{Data availability.} rchime can accessed through the
 Comprehensive R Archive Network (CRAN; DOI:
@@ -272,15 +305,170 @@ features. A pkgdown version of the documentation including multiple
 articles describing its use is hosted at (https://mothur.org/rchime).
 The rchime package is available under the GPL License (v3).
 
-\subsection{Acknowledgements}\label{acknowledgements}
-
-This project was supported, in part, by \ldots{}
-
 \newpage
 
 \subsection{References}\label{references}
 
 \phantomsection\label{refs}
+\begin{CSLReferences}{0}{1}
+\bibitem[\citeproctext]{ref-Ashelford2005}
+\CSLLeftMargin{1. }%
+\CSLRightInline{\textbf{Ashelford KE}, \textbf{Chuzhanova NA},
+\textbf{Fry JC}, \textbf{Jones AJ}, \textbf{Weightman AJ}. 2005. At
+least 1 in 20 16S rRNA sequence records currently held in public
+repositories is estimated to contain substantial anomalies. Applied and
+Environmental Microbiology \textbf{71}:7724--7736.
+doi:\href{https://doi.org/10.1128/aem.71.12.7724-7736.2005}{10.1128/aem.71.12.7724-7736.2005}.}
+
+\bibitem[\citeproctext]{ref-Hugenholtz2003}
+\CSLLeftMargin{2. }%
+\CSLRightInline{\textbf{Hugenholtz P}, \textbf{Huber T}. 2003. Chimeric
+16S rDNA sequences of diverse origin are accumulating in the public
+databases. International Journal of Systematic and Evolutionary
+Microbiology \textbf{53}:289--293.
+doi:\href{https://doi.org/10.1099/ijs.0.02441-0}{10.1099/ijs.0.02441-0}.}
+
+\bibitem[\citeproctext]{ref-Wang1996}
+\CSLLeftMargin{3. }%
+\CSLRightInline{\textbf{Wang GCY}, \textbf{Wang Y}. 1996. The frequency
+of chimeric molecules as a consequence of PCR co-amplification of 16S
+rRNA genes from different bacterial species. Microbiology
+\textbf{142}:1107--1114.
+doi:\href{https://doi.org/10.1099/13500872-142-5-1107}{10.1099/13500872-142-5-1107}.}
+
+\bibitem[\citeproctext]{ref-Wang1997}
+\CSLLeftMargin{4. }%
+\CSLRightInline{\textbf{Wang GC}, \textbf{Wang Y}. 1997. Frequency of
+formation of chimeric molecules as a consequence of PCR coamplification
+of 16S rRNA genes from mixed bacterial genomes. Applied and
+Environmental Microbiology \textbf{63}:4645--4650.
+doi:\href{https://doi.org/10.1128/aem.63.12.4645-4650.1997}{10.1128/aem.63.12.4645-4650.1997}.}
+
+\bibitem[\citeproctext]{ref-Quince2011}
+\CSLLeftMargin{5. }%
+\CSLRightInline{\textbf{Quince C}, \textbf{Lanzen A}, \textbf{Davenport
+RJ}, \textbf{Turnbaugh PJ}. 2011. Removing noise from pyrosequenced
+amplicons. BMC Bioinformatics \textbf{12}.
+doi:\href{https://doi.org/10.1186/1471-2105-12-38}{10.1186/1471-2105-12-38}.}
+
+\bibitem[\citeproctext]{ref-Haas2011}
+\CSLLeftMargin{6. }%
+\CSLRightInline{\textbf{Haas BJ}, \textbf{Gevers D}, \textbf{Earl AM},
+\textbf{Feldgarden M}, \textbf{Ward DV}, \textbf{Giannoukos G},
+\textbf{Ciulla D}, \textbf{Tabbaa D}, \textbf{Highlander SK},
+\textbf{Sodergren E}, \textbf{Methé B}, \textbf{DeSantis TZ},
+\textbf{Petrosino JF}, \textbf{Knight R}, \textbf{Birren BW}. 2011.
+Chimeric 16S rRNA sequence formation and detection in sanger and
+454-pyrosequenced PCR amplicons. Genome Research \textbf{21}:494--504.
+doi:\href{https://doi.org/10.1101/gr.112730.110}{10.1101/gr.112730.110}.}
+
+\bibitem[\citeproctext]{ref-Edgar2011}
+\CSLLeftMargin{7. }%
+\CSLRightInline{\textbf{Edgar RC}, \textbf{Haas BJ}, \textbf{Clemente
+JC}, \textbf{Quince C}, \textbf{Knight R}. 2011. UCHIME improves
+sensitivity and speed of chimera detection. Bioinformatics
+\textbf{27}:2194--2200.
+doi:\href{https://doi.org/10.1093/bioinformatics/btr381}{10.1093/bioinformatics/btr381}.}
+
+\bibitem[\citeproctext]{ref-Edgar2010}
+\CSLLeftMargin{8. }%
+\CSLRightInline{\textbf{Edgar RC}. 2010. Search and clustering orders of
+magnitude faster than BLAST. Bioinformatics \textbf{26}:2460--2461.
+doi:\href{https://doi.org/10.1093/bioinformatics/btq461}{10.1093/bioinformatics/btq461}.}
+
+\bibitem[\citeproctext]{ref-Rognes2016}
+\CSLLeftMargin{9. }%
+\CSLRightInline{\textbf{Rognes T}, \textbf{Flouri T}, \textbf{Nichols
+B}, \textbf{Quince C}, \textbf{Mahé F}. 2016. VSEARCH: A versatile open
+source tool for metagenomics. PeerJ \textbf{4}:e2584.
+doi:\href{https://doi.org/10.7717/peerj.2584}{10.7717/peerj.2584}.}
+
+\bibitem[\citeproctext]{ref-Bolyen2019}
+\CSLLeftMargin{10. }%
+\CSLRightInline{\textbf{Bolyen E}, \textbf{Rideout JR}, \textbf{Dillon
+MR}, \textbf{Bokulich NA}, \textbf{Abnet CC}, \textbf{Al-Ghalith GA},
+\textbf{Alexander H}, \textbf{Alm EJ}, \textbf{Arumugam M},
+\textbf{Asnicar F}, \textbf{Bai Y}, \textbf{Bisanz JE},
+\textbf{Bittinger K}, \textbf{Brejnrod A}, \textbf{Brislawn CJ},
+\textbf{Brown CT}, \textbf{Callahan BJ}, \textbf{Caraballo-Rodríguez
+AM}, \textbf{Chase J}, \textbf{Cope EK}, \textbf{Da Silva R},
+\textbf{Diener C}, \textbf{Dorrestein PC}, \textbf{Douglas GM},
+\textbf{Durall DM}, \textbf{Duvallet C}, \textbf{Edwardson CF},
+\textbf{Ernst M}, \textbf{Estaki M}, \textbf{Fouquier J},
+\textbf{Gauglitz JM}, \textbf{Gibbons SM}, \textbf{Gibson DL},
+\textbf{Gonzalez A}, \textbf{Gorlick K}, \textbf{Guo J},
+\textbf{Hillmann B}, \textbf{Holmes S}, \textbf{Holste H},
+\textbf{Huttenhower C}, \textbf{Huttley GA}, \textbf{Janssen S},
+\textbf{Jarmusch AK}, \textbf{Jiang L}, \textbf{Kaehler BD},
+\textbf{Kang KB}, \textbf{Keefe CR}, \textbf{Keim P}, \textbf{Kelley
+ST}, \textbf{Knights D}, \textbf{Koester I}, \textbf{Kosciolek T},
+\textbf{Kreps J}, \textbf{Langille MGI}, \textbf{Lee J}, \textbf{Ley R},
+\textbf{Liu Y-X}, \textbf{Loftfield E}, \textbf{Lozupone C},
+\textbf{Maher M}, \textbf{Marotz C}, \textbf{Martin BD},
+\textbf{McDonald D}, \textbf{McIver LJ}, \textbf{Melnik AV},
+\textbf{Metcalf JL}, \textbf{Morgan SC}, \textbf{Morton JT},
+\textbf{Naimey AT}, \textbf{Navas-Molina JA}, \textbf{Nothias LF},
+\textbf{Orchanian SB}, \textbf{Pearson T}, \textbf{Peoples SL},
+\textbf{Petras D}, \textbf{Preuss ML}, \textbf{Pruesse E},
+\textbf{Rasmussen LB}, \textbf{Rivers A}, \textbf{Robeson MS},
+\textbf{Rosenthal P}, \textbf{Segata N}, \textbf{Shaffer M},
+\textbf{Shiffer A}, \textbf{Sinha R}, \textbf{Song SJ}, \textbf{Spear
+JR}, \textbf{Swafford AD}, \textbf{Thompson LR}, \textbf{Torres PJ},
+\textbf{Trinh P}, \textbf{Tripathi A}, \textbf{Turnbaugh PJ},
+\textbf{Ul-Hasan S}, \textbf{Hooft JJJ van der}, \textbf{Vargas F},
+\textbf{Vázquez-Baeza Y}, \textbf{Vogtmann E}, \textbf{Hippel M von},
+\textbf{Walters W}, \textbf{Wan Y}, \textbf{Wang M}, \textbf{Warren J},
+\textbf{Weber KC}, \textbf{Williamson CHD}, \textbf{Willis AD},
+\textbf{Xu ZZ}, \textbf{Zaneveld JR}, \textbf{Zhang Y}, \textbf{Zhu Q},
+\textbf{Knight R}, \textbf{Caporaso JG}. 2019. Reproducible,
+interactive, scalable and extensible microbiome data science using QIIME
+2. Nature Biotechnology \textbf{37}:852--857.
+doi:\href{https://doi.org/10.1038/s41587-019-0209-9}{10.1038/s41587-019-0209-9}.}
+
+\bibitem[\citeproctext]{ref-Caporaso2010}
+\CSLLeftMargin{11. }%
+\CSLRightInline{\textbf{Caporaso JG}, \textbf{Kuczynski J},
+\textbf{Stombaugh J}, \textbf{Bittinger K}, \textbf{Bushman FD},
+\textbf{Costello EK}, \textbf{Fierer N}, \textbf{Peña AG},
+\textbf{Goodrich JK}, \textbf{Gordon JI}, \textbf{Huttley GA},
+\textbf{Kelley ST}, \textbf{Knights D}, \textbf{Koenig JE}, \textbf{Ley
+RE}, \textbf{Lozupone CA}, \textbf{McDonald D}, \textbf{Muegge BD},
+\textbf{Pirrung M}, \textbf{Reeder J}, \textbf{Sevinsky JR},
+\textbf{Turnbaugh PJ}, \textbf{Walters WA}, \textbf{Widmann J},
+\textbf{Yatsunenko T}, \textbf{Zaneveld J}, \textbf{Knight R}. 2010.
+QIIME allows analysis of high-throughput community sequencing data.
+Nature Methods \textbf{7}:335--336.
+doi:\href{https://doi.org/10.1038/nmeth.f.303}{10.1038/nmeth.f.303}.}
+
+\bibitem[\citeproctext]{ref-Schloss2009}
+\CSLLeftMargin{12. }%
+\CSLRightInline{\textbf{Schloss PD}, \textbf{Westcott SL},
+\textbf{Ryabin T}, \textbf{Hall JR}, \textbf{Hartmann M},
+\textbf{Hollister EB}, \textbf{Lesniewski RA}, \textbf{Oakley BB},
+\textbf{Parks DH}, \textbf{Robinson CJ}, \textbf{Sahl JW}, \textbf{Stres
+B}, \textbf{Thallinger GG}, \textbf{Van Horn DJ}, \textbf{Weber CF}.
+2009. Introducing mothur: Open-source, platform-independent,
+community-supported software for describing and comparing microbial
+communities. Applied and Environmental Microbiology
+\textbf{75}:7537--7541.
+doi:\href{https://doi.org/10.1128/aem.01541-09}{10.1128/aem.01541-09}.}
+
+\bibitem[\citeproctext]{ref-Johnson2025}
+\CSLLeftMargin{13. }%
+\CSLRightInline{\textbf{Johnson G}, \textbf{Westcott SL},
+\textbf{Schloss PD}. 2025. Clustur: An r package for clustering features
+using sparse distance matrices. Microbiology Resource Announcements
+\textbf{14}.
+doi:\href{https://doi.org/10.1128/mra.01238-24}{10.1128/mra.01238-24}.}
+
+\bibitem[\citeproctext]{ref-Schloss2025}
+\CSLLeftMargin{14. }%
+\CSLRightInline{\textbf{Schloss PD}. 2025. Phylotypr: An r package for
+classifying DNA sequences. Microbiology Resource Announcements
+\textbf{14}.
+doi:\href{https://doi.org/10.1128/mra.01144-24}{10.1128/mra.01144-24}.}
+
+\end{CSLReferences}
 
 
 
