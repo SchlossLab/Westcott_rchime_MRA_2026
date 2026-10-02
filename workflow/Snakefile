@@ -11,7 +11,9 @@
 
 rule targets:
   input:
-    "submission/manuscript.pdf"
+    "submission/manuscript.pdf",
+    "submission/marked_up.pdf",
+    "submission/response_to_reviewers.pdf"
 
 rule make_paper:
   input:
@@ -23,5 +25,31 @@ rule make_paper:
           format = ["pdf", "md", "tex", "docx"])
   shell:
     """
-    ~/miniforge3/envs/mums2_pub/bin/quarto render submission/manuscript.qmd
+    ~/.local/share/mamba/envs/rchime_pub/bin/quarto render submission/manuscript.qmd
+    """
+
+rule response_to_reviewers:
+  input:
+    "submission/response_to_reviewers.qmd",
+  output:
+    expand("submission/response_to_reviewers.{format}",
+          format = ["pdf", "md", "tex"])
+  shell:
+    """
+    quarto render submission/response_to_reviewers.qmd
+    """
+
+rule old_version:
+  input:
+    "submission/manuscript.tex"
+  output:
+    "submission/marked_up.pdf"
+  shell:
+    """
+    git cat-file -p 11bf8a3f09ef5334164c539f2dec1bbd15c62410:submission/manuscript.tex > submission/manuscript_old.tex
+    latexdiff submission/manuscript_old.tex submission/manuscript.tex > submission/marked_up.tex
+    R -e "tinytex::pdflatex('submission/marked_up.tex')"
+    rm marked_up.log
+    rm submission/marked_up.tex
+    rm submission/manuscript_old.tex
     """

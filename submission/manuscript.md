@@ -50,10 +50,8 @@ the algorithm has been available for free through the open source
 VSEARCH software package (9). These tools are accessible through the
 mothur and qiime2 software packages (10–12). We created the rchime
 package to make the popular algorithm available within the R programming
-environment. The speed and memory performance of rchime are similar to
-those of VSEARCH, but provides access to the uchime algorithm within R,
-which increasing numbers of researchers are using for their data
-analysis and visualization.
+environment, which an increasing number of researchers are using for
+their data analysis and visualization.
 
 Users can detect chimeras using either the *de novo* or reference-based
 approaches. In either approach, users provide an R data frame including
@@ -72,25 +70,36 @@ modified versions of existing C++ code from VSEARCH into R. The package
 can be used on any operating system. The RcppThread package was also
 used to facilitate parallelization of the code. In addition to supplying
 the sequence and abundance data as a data frame, it can also be provided
-as a strollur object created using the strollur package.
+as a strollur object created using the strollur package (13).
 
-By integrating commonly used tools like rchime, clustur (13), and
-phylotypr (14) into the R programming environment, we hope that
+To illustrate the similar performace of VSEARCH and rchime, we used the
+example data included with rchime that contains 6,084 unique 16S rRNA
+gene sequences from 20 samples on a MacBook Pro. Because VSEARCH does
+not separate sequences by sample, we first treated the sequences as
+coming from the same sample. The *de novo* approach required 2.6 seconds
+in VSEAERCH and rchime required 2.7 seconds (median of 50 iterations).
+Next, we detected chimeras in each sample separately with the *de novo*
+approach using the VSEARCH implementation in mothur, which took 5.0
+seconds and rchime, which took 4.2 seconds. The sequences classified as
+being chimeras were the same across implementations.
+
+By integrating commonly used tools like rchime, clustur (14), and
+phylotypr (15) into the R programming environment, we hope that
 researchers will experience easier installation, a more gentle learning
 curve, and better integration of tools than they often experience using
 stand-alone tools with a command line interface.
 
-**Data availability.** rchime can accessed through the Comprehensive R
-Archive Network (CRAN; DOI: 10.32614/CRAN.package.rchime) and
-developmental versions are available through the project’s GitHub
-website (https://github.com/mothur2/rchime). The package’s GitHub
-repository includes the package’s source code, the website’s source
-code, automated tests written using the testthat R package, and an issue
-tracker where users can post questions, bug reports, and suggestions for
-future features. A pkgdown version of the documentation including
-multiple articles describing its use is hosted at
-(https://mothur.org/rchime). The rchime package is available under the
-GPL License (v3).
+**Data availability.** rchime (currently version 0.1.2) can accessed
+through the Comprehensive R Archive Network (CRAN; DOI:
+10.32614/CRAN.package.rchime) and developmental versions are available
+through the project’s GitHub website (https://github.com/mothur/rchime).
+The package’s GitHub repository includes the package’s source code, the
+website’s source code, automated tests written using the testthat R
+package, and an issue tracker where users can post questions, bug
+reports, and suggestions for future features. A pkgdown version of the
+documentation including multiple articles describing its use is hosted
+at (https://mothur.org/rchime). The rchime package is available under
+the GPL License (v3).
 
 ## References
 
@@ -261,11 +270,21 @@ doi:[10.1128/aem.01541-09](https://doi.org/10.1128/aem.01541-09).</span>
 
 </div>
 
-<div id="ref-Johnson2025" class="csl-entry">
+<div id="ref-Westcott2026" class="csl-entry">
 
 <span class="csl-left-margin">13.
+</span><span class="csl-right-inline">**Westcott SL**, **Johnson G**,
+**Schloss PD**. 2026. Strollur: An R package for working with amplicon
+sequence data in R. Microbiology Resource Announcements.
+doi:[10.1128/mra.00839-26](https://doi.org/10.1128/mra.00839-26).</span>
+
+</div>
+
+<div id="ref-Johnson2025" class="csl-entry">
+
+<span class="csl-left-margin">14.
 </span><span class="csl-right-inline">**Johnson G**, **Westcott SL**,
-**Schloss PD**. 2025. Clustur: An r package for clustering features
+**Schloss PD**. 2025. Clustur: An R package for clustering features
 using sparse distance matrices. Microbiology Resource Announcements
 **14**.
 doi:[10.1128/mra.01238-24](https://doi.org/10.1128/mra.01238-24).</span>
@@ -274,9 +293,9 @@ doi:[10.1128/mra.01238-24](https://doi.org/10.1128/mra.01238-24).</span>
 
 <div id="ref-Schloss2025" class="csl-entry">
 
-<span class="csl-left-margin">14.
+<span class="csl-left-margin">15.
 </span><span class="csl-right-inline">**Schloss PD**. 2025. Phylotypr:
-An r package for classifying DNA sequences. Microbiology Resource
+An R package for classifying DNA sequences. Microbiology Resource
 Announcements **14**.
 doi:[10.1128/mra.01144-24](https://doi.org/10.1128/mra.01144-24).</span>
 
